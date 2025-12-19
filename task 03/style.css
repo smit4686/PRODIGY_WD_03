@@ -1,0 +1,111 @@
+/* Background Animation */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+  background-size: 300% 300%;
+  animation: bgAnimation 10s ease infinite;
+  color: white;
+}
+
+@keyframes bgAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  text-align: center;
+}
+
+/* Title */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #000;
+}
+
+/* Clean Board (no outside box) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  gap: 10px;
+  margin: 0 auto 20px auto;
+}
+
+/* Cells */
+.cell {
+  width: 110px;
+  height: 110px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  font-size: 3rem;
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+  position: relative;
+}
+
+/* Hover Glow */
+.cell:hover:not(.taken) {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #fff;
+}
+
+/* Player Colors */
+.x {
+  color: #4db8ff;
+  text-shadow: 0 0 12px #4db8ff;
+}
+
+.o {
+  color: #ff4da6;
+  text-shadow: 0 0 12px #ff4da6;
+}
+
+/* Winning Highlight */
+.cell.win {
+  background: #ffe27d;
+  box-shadow: 0 0 25px #ffef9f;
+  font-weight: bold;
+  transform: scale(1.1);
+}
+
+/* Winner Message */
+#winner-message {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px black;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Button */
+button {
+  padding: 12px 25px;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: white;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #fff;
+}
